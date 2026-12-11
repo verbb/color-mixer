@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> Color Mixer is deprecated and is being replaced by [Forest](https://verbb.io/craft-plugins/forest), which is also free. Color Mixer will remain available for Craft 5, but it won't be released for Craft 6. The [Other Plugins](https://verbb.io/craft-plugins/forest/docs/v1/get-started/other-plugins#color-mixer) page in the Forest docs compares the Color Mixer and Forest syntax.
+
 <p align="center"><img src="https://assets.verbb.io/plugins/color-mixer/color-mixer-icon.svg" width="100" height="100" alt="Color Mixer icon"></p>
 <h1 align="center">Color Mixer for Craft CMS</h1>
 

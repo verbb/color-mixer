@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Deprecated
+- Deprecated Color Mixer in favour of [Forest](https://verbb.io/craft-plugins/forest), which is also free. Color Mixer will remain available for Craft 5, but it won't be released for Craft 6. See [Other Plugins](https://verbb.io/craft-plugins/forest/docs/v1/get-started/other-plugins#color-mixer) to compare the Color Mixer and Forest syntax.
+
 ## 4.1.3 - 2026-11-01
 
 ### Fixed

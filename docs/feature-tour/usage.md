@@ -126,7 +126,7 @@ To do this, you can use the `rawColor` Twig filter, after a conversion, or stand
 
 {# With `rawColor` #}
 {{ '#ff00ff' | toHex | rawColor }} {# ff00ff #}
-{{ '#ff00ff' | toRgba | rawColor }} {# 255, 0, 255 #}
+{{ '#ff00ff' | toRgba | rawColor }} {# 255,0,255,1 #}
 {{ '#ff00ff' | toHsl | rawColor }} {# 300, 100%, 50% #}
 
 {# Standalone `rawColor` #}

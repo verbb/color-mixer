@@ -6,6 +6,7 @@ use Twig\Extension\AbstractExtension;
 
 use Exception;
 
+use OzdemirBurak\Iris\BaseColor;
 use OzdemirBurak\Iris\Color\Factory;
 
 class Extension extends AbstractExtension
@@ -106,70 +107,70 @@ class Extension extends AbstractExtension
 
     public function saturate(string $value, int $amount = 0)
     {
-        return Factory::init($value)->saturate($amount);
+        return $this->_init($value)->saturate($amount);
     }
 
     public function desaturate(string $value, int $amount = 0)
     {
-        return Factory::init($value)->desaturate($amount);
+        return $this->_init($value)->desaturate($amount);
     }
 
     public function grayscale(string $value)
     {
-        return Factory::init($value)->grayscale();
+        return $this->_init($value)->grayscale();
     }
 
     public function lighten(string $value, int $amount = 10)
     {
-        return Factory::init($value)->lighten($amount);
+        return $this->_init($value)->lighten($amount);
     }
 
     public function darken(string $value, int $amount = 10)
     {
-        return Factory::init($value)->darken($amount);
+        return $this->_init($value)->darken($amount);
     }
 
     public function brighten(string $value, int $amount = 10)
     {
-        return Factory::init($value)->brighten($amount);
+        return $this->_init($value)->brighten($amount);
     }
 
     public function mix(string $value, string $value2, int $amount = 0)
     {
-        $color = Factory::init($value);
-        $color2 = Factory::init($value2);
+        $color = $this->_init($value);
+        $color2 = $this->_init($value2);
 
         return $color->mix($color2, $amount);
     }
 
     public function tint(string $value, int $amount = 0)
     {
-        return Factory::init($value)->tint($amount);
+        return $this->_init($value)->tint($amount);
     }
 
     public function shade(string $value, int $amount = 0)
     {
-        return Factory::init($value)->shade($amount);
+        return $this->_init($value)->shade($amount);
     }
 
     public function fade(string $value, int $amount = 0)
     {
-        return Factory::init($value)->fade($amount);
+        return $this->_init($value)->fade($amount);
     }
 
     public function fadeIn(string $value, int $amount = 0)
     {
-        return Factory::init($value)->fadeIn($amount);
+        return $this->_init($value)->fadeIn($amount);
     }
 
     public function fadeOut(string $value, int $amount = 0)
     {
-        return Factory::init($value)->fadeOut($amount);
+        return $this->_init($value)->fadeOut($amount);
     }
 
     public function complementary(string $value)
     {
-        $originColor = Factory::init($value);
+        $originColor = $this->_init($value);
 
         // Convert to HSLA to adjust the Hue
         $newColor = $originColor->toHsla()->values();
@@ -186,21 +187,31 @@ class Extension extends AbstractExtension
 
     public function isLight(string $value)
     {
-        return Factory::init($value)->isLight();
+        return $this->_init($value)->isLight();
     }
 
     public function isDark(string $value)
     {
-        return Factory::init($value)->isDark();
+        return $this->_init($value)->isDark();
     }
 
 
     // Private Methods
     // =========================================================================
 
+    private function _init(string $value): BaseColor
+    {
+        // Iris strips spaces before parsing, which joins the channels of `oklch(70% 0.3 328)`, the format it outputs itself
+        if (stripos(ltrim($value), 'oklch') === 0) {
+            $value = preg_replace('/(?<=[\d.%])\s+(?=[\d.])/', ',', $value);
+        }
+
+        return Factory::init($value);
+    }
+
     private function _convert($function, $value, $asArray = false)
     {
-        $converted = Factory::init($value)->$function();
+        $converted = $this->_init($value)->$function();
 
         if ($asArray) {
             $key = $function;

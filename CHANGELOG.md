@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed an error when passing an OKLCH color separated by spaces to a filter, including the output of `toOklch`.
+
 ## 4.2.0 - 2026-12-11
 
 ### Deprecated

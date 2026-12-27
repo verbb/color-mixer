@@ -2,7 +2,7 @@
     "name": "verbb/color-mixer",
     "description": "A Craft CMS plugin with Twig filters for converting and transforming colour values.",
     "type": "craft-plugin",
-    "version": "4.2.0",
+    "version": "4.2.1",
     "keywords": [
         "craft",
         "cms",
